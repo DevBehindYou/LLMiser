@@ -456,7 +456,7 @@
   "Some of our providers are based outside the EU, so your data may be processed in other countries, including the United States. We rely on the EU-US Data Privacy Framework where a provider is certified under it, and on the European Commission's Standard Contractual Clauses (Art. 46(2)(c) GDPR) otherwise. You can ask us for a copy of the safeguards.": "一部の事業者はEU域外に所在し、米国などでデータが処理される場合があります。認証事業者についてはEU-USデータプライバシーフレームワーク、それ以外は欧州委員会の標準契約条項（GDPR第46条2項(c)）に依拠します。保護措置の写しはお問い合わせいただけます。",
   "Split": "分割",
   "Standard": "標準",
-  "Standard keeps the full result with a title and a source note. Clean removes the source note and extra blank lines. Compact also removes divider lines. RAG-ready adds a chunk marker before section headings. Review the output before using it, since smaller input is not automatically better input.": "標準はタイトルと出典情報を含む全結果を保持します。クリーンは出典情報と余分な空行を削除し、コンパクトはさらに区切り線を除きます。RAG向けは見出しの前にチャンクマーカーを追加します。小さければ常によいとは限らないため、使用前に結果を確認してください。",
+  "Standard keeps a title and a source note. Clean removes the source note and extra consecutive blank lines. Compact keeps the source note, removes all blank lines and strips every triple hyphen. RAG-ready adds a chunk marker before level-two headings. Review the output before using it, since smaller input is not automatically better input.": "標準はタイトルと出典情報を保持します。クリーンは出典情報と連続する空行を削除します。コンパクトは出典情報を保持し、すべての空行と三重ハイフンを削除します。RAG向けは見出し2の前にチャンクマーカーを追加します。小さければ常によいとは限らないため、使用前に結果を確認してください。",
   "Standard:": "標準:",
   "Started": "開始",
   "Starting conversion (⌘↵)": "変換を開始します（⌘↵）",

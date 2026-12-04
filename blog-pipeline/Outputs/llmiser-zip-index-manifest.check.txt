@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\llmiser-zip-index-manifest.md
+Date: 2026-12-04T10:26:31.628Z
+Words: 1580, read time 7 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! Three sentences in a row of similar length, starting "Under "Original output files," a single-part conversion writ..."
+
+RESULT: PASS

@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\ocr-checks-before-ai.md
+Date: 2026-12-04T10:19:48.101Z
+Words: 1955, read time 9 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! Three sentences in a row of similar length, starting "They included a clean invoice, a rotated copy, a blurred hal..."
+
+RESULT: PASS

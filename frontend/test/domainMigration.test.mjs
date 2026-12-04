@@ -7,8 +7,8 @@ import { articleMetadata, articleJsonLd } from '../lib/articleSeo.mjs';
 import sitemap from '../app/sitemap.js';
 import robots from '../app/robots.js';
 test('every published article has a unique canonical, complete metadata and sitemap/AI discovery',()=>{
- assert.equal(SITE_URL,'https://llmiser.devbehindyou.com'); assert.equal(POSTS.length,8);
- const urls=new Set(sitemap().map(x=>x.url));assert.equal(urls.size,13);
+ assert.equal(SITE_URL,'https://llmiser.devbehindyou.com'); assert.equal(POSTS.length,20);
+ const urls=new Set(sitemap().map(x=>x.url));assert.equal(urls.size,25);
  const llms=fs.readFileSync(new URL('../public/llms.txt',import.meta.url),'utf8');
  for(const post of POSTS){
   const url=SITE_URL+'/blog/'+post.id;const meta=articleMetadata(post);const graph=articleJsonLd(post)['@graph'];

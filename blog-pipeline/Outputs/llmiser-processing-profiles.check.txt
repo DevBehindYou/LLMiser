@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\llmiser-processing-profiles.md
+Date: 2026-12-04T10:19:48.877Z
+Words: 1480, read time 6 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! Three sentences in a row of similar length, starting "Because each comment adds words, RAG-ready stretched to 118 ..."
+
+RESULT: PASS

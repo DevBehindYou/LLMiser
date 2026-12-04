@@ -167,6 +167,7 @@ def test_index_manifest_and_combined_output():
 
     index = archive.project_index("proj.zip", entries, ocr)
     assert "- Files found: 4" in index and "- Converted: 3" in index and "- Skipped: 1" in index
+    assert "- Text recognized in images: 1" in index
     assert "├── " in index or "└── " in index
     assert "| `docs/logo.png` | Image | Converted | OCR |" in index
 
@@ -175,6 +176,22 @@ def test_index_manifest_and_combined_output():
     node = next(n for n in data["nodes"] if n["path"] == "docs/logo.png")
     assert node["status"] == "DONE" and node["engine"] == "Tesseract"
     assert all("content" not in n and "data" not in n for n in data["nodes"])
+
+
+def test_index_and_empty_ocr_use_us_english_and_generic_engine_label():
+    entries = run({"docs/guide.html": html_doc("Guide", "Steps"), "a.png": png_bytes(), "empty.png": png_bytes()})
+    by = by_path(entries)
+    ocr = {by["a.png"].node_id: None, by["empty.png"].node_id: ""}
+
+    body = archive.combined_body(entries, ocr)
+    assert "_No text was recognized in this image._" in body
+    assert "recognised" not in body
+
+    index = archive.project_index("proj.zip", entries, ocr)
+    assert "- Text recognized in images: 1" in index
+    assert "| `docs/guide.html` | Document | Converted | Converter |" in index
+    assert "no text could be recognized" in index
+    assert "MarkItDown" not in index and "recognised" not in index
 
 
 def test_document_headings_are_demoted_under_the_file_heading():
