@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\edit-export-markdown-llmiser.md
+Date: 2026-12-04T10:19:48.985Z
+Words: 1328, read time 6 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! Three sentences in a row of similar length, starting "Exports from the reader use your edited copy, while recent s..."
+
+RESULT: PASS

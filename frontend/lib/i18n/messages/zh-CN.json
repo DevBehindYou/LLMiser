@@ -456,7 +456,7 @@
   "Some of our providers are based outside the EU, so your data may be processed in other countries, including the United States. We rely on the EU-US Data Privacy Framework where a provider is certified under it, and on the European Commission's Standard Contractual Clauses (Art. 46(2)(c) GDPR) otherwise. You can ask us for a copy of the safeguards.": "部分服务商位于欧盟境外，因此数据可能在美国等其他国家处理。已获得认证的服务商适用欧盟—美国数据隐私框架，其他情况则采用欧盟委员会标准合同条款（GDPR第46(2)(c)条）。您可索取保障措施副本。",
   "Split": "分屏",
   "Standard": "标准",
-  "Standard keeps the full result with a title and a source note. Clean removes the source note and extra blank lines. Compact also removes divider lines. RAG-ready adds a chunk marker before section headings. Review the output before using it, since smaller input is not automatically better input.": "标准保留完整结果、标题和来源说明。清理移除来源说明及多余空行，精简还会移除分隔线。适用于RAG的方案会在章节标题前添加分块标记。较小的输入不一定更好，请在使用前检查结果。",
+  "Standard keeps a title and a source note. Clean removes the source note and extra consecutive blank lines. Compact keeps the source note, removes all blank lines and strips every triple hyphen. RAG-ready adds a chunk marker before level-two headings. Review the output before using it, since smaller input is not automatically better input.": "标准保留标题和来源说明。清理移除来源说明及连续多余空行。精简保留来源说明，移除所有空行和所有三连字符。适用于RAG的方案会在二级标题前添加分块标记。较小的输入不一定更好，请在使用前检查结果。",
   "Standard:": "标准:",
   "Started": "已开始",
   "Starting conversion (⌘↵)": "开始转换（⌘↵）",

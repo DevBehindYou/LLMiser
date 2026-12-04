@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\excel-data-checks-for-ai.md
+Date: 2026-12-04T10:19:48.192Z
+Words: 1795, read time 8 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! Three sentences in a row of similar length, starting "Make the first row of each sheet a real header row, and put ..."
+
+RESULT: PASS

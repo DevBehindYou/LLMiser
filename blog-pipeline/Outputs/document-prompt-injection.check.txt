@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\document-prompt-injection.md
+Date: 2026-12-04T10:19:49.273Z
+Words: 1531, read time 7 min
+
+Errors (0):
+  none
+
+Warnings (0):
+  none
+
+RESULT: PASS

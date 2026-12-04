@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-05",
+  "updated": "2026-12-04",
   "base_commit": "8eb8c5091e1b370ebf7ed9631621d07226960b7a",
   "origin": "https://llmiser.devbehindyou.com",
   "language": "en-US",
-  "scope": "Eight existing blogs plus twelve selected main titles and thirty-six proposed supports; no publication",
+  "scope": "Eight original guides plus twelve published main guides (20 published posts) and thirty-six proposed supports",
   "records": [
     {
       "id": "HOME",
@@ -199,9 +199,9 @@
     },
     {
       "id": "M01",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "7 Things to Remove Before Sharing a Codebase With AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/prepare-codebase-for-ai",
@@ -209,7 +209,7 @@
       "primary_keyword": "prepare codebase for AI",
       "reserved_aliases": [],
       "intent": "Keep task-relevant source, tests and dependency manifests. Removal is a reviewed choice, not automatic sanitization.",
-      "description": "Prepare a codebase for AI review by removing unnecessary or sensitive files while keeping the source, tests and dependency context the task needs.",
+      "description": "How to prepare codebase for AI review: remove secrets, private data, dependencies, build output and stale copies while keeping the source, tests and manifests.",
       "parent_id": "E08",
       "nearest_ids": [
         "M10",
@@ -225,13 +225,16 @@
         "SRC-GIT",
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/prepare-codebase-for-ai.md",
+      "source_sha256": "c10904efdf551448847fe54e54d426b9dd654523c82db6f50927ba81c1a48cd3",
+      "notes": "Published in frontend/content/blog/prepare-codebase-for-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M02",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "9 OCR Checks Before You Send Scanned Text to AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/ocr-checks-before-ai",
@@ -239,7 +242,7 @@
       "primary_keyword": "OCR quality checks for AI",
       "reserved_aliases": [],
       "intent": "A quality checklist, not a second PDF-cost article or a guarantee of accurate recognition.",
-      "description": "Check OCR output before using scanned text with AI. Review page coverage, numbers, reading order and tables against the original document.",
+      "description": "Nine OCR quality checks for AI: verify pages, numbers, IDs, reading order and dropped table columns like missing Qty before trusting scanned text.",
       "parent_id": "E08",
       "nearest_ids": [
         "E06",
@@ -256,13 +259,16 @@
         "SRC-LOCAL",
         "SRC-OCR-RESEARCH"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/ocr-checks-before-ai.md",
+      "source_sha256": "6ff55cfb735fe1b247aa1c5d62902862f7ad8ccb0a7f2ffbc1185f0273b3e3dc",
+      "notes": "Published in frontend/content/blog/ocr-checks-before-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M03",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "7 Excel Details to Check Before Sharing Data With AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/excel-data-checks-for-ai",
@@ -270,7 +276,7 @@
       "primary_keyword": "prepare Excel data for AI",
       "reserved_aliases": [],
       "intent": "Own workbook semantics; delimiters and delimited-file encoding belong to M06.",
-      "description": "Prepare Excel data for AI by checking sheets, headers, identifiers, formula results and missing context before using converted Markdown.",
+      "description": "Prepare Excel data for AI by checking sheets, headers, IDs with leading zeros, dates, formula results, merged cells and charts before a model reads the workbook.",
       "parent_id": "E08",
       "nearest_ids": [
         "M06",
@@ -286,13 +292,16 @@
         "SRC-EXCEL",
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/excel-data-checks-for-ai.md",
+      "source_sha256": "ce7bc6a1dbede45cd1d3984e1117cd5a43dcd5974d0773e0664de810ac07619d",
+      "notes": "Published in frontend/content/blog/excel-data-checks-for-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M04",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "6 Ways to Prepare Word Documents for AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/prepare-word-documents-for-ai",
@@ -300,7 +309,7 @@
       "primary_keyword": "prepare Word documents for AI",
       "reserved_aliases": [],
       "intent": "DOCX source preparation, not legacy .doc support or guaranteed formatting preservation.",
-      "description": "Prepare Word documents for AI with clearer headings, lists and tables. Review revisions and inspect the Markdown before sharing it.",
+      "description": "Prepare Word documents for AI: use real heading styles, check lists and tables, resolve tracked changes and describe images before converting DOCX to Markdown.",
       "parent_id": "E08",
       "nearest_ids": [
         "E08"
@@ -315,13 +324,16 @@
         "SRC-HEADINGS",
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/prepare-word-documents-for-ai.md",
+      "source_sha256": "6dd122baf34423af1d2572fac41a1797719032ae34f24a485bbecc54ad4f5ed8",
+      "notes": "Published in frontend/content/blog/prepare-word-documents-for-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M05",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "8 Checks When Converting PowerPoint to Markdown",
       "canonical": "https://llmiser.devbehindyou.com/blog/powerpoint-to-markdown-checks",
@@ -329,7 +341,7 @@
       "primary_keyword": "PowerPoint to Markdown",
       "reserved_aliases": [],
       "intent": "Verify notes and chart behavior; do not imply all slide information becomes text.",
-      "description": "Check PowerPoint-to-Markdown output for slide order, notes, charts and missing context before using the converted text with AI.",
+      "description": "Eight checks after converting PowerPoint to Markdown: slide order, titles, bullet levels, speaker notes, charts, image-only slides, tables and a final review.",
       "parent_id": "E08",
       "nearest_ids": [
         "E07",
@@ -344,13 +356,16 @@
       "source_refs": [
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/powerpoint-to-markdown-checks.md",
+      "source_sha256": "5efb2127d4f9bec39edd587252731ba47157274062b374a008ac730f8be9c2f2",
+      "notes": "Published in frontend/content/blog/powerpoint-to-markdown-checks.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M06",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "7 Ways to Prepare Cleaner CSV Data for AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/prepare-csv-data-for-ai",
@@ -358,7 +373,7 @@
       "primary_keyword": "prepare CSV data for AI",
       "reserved_aliases": [],
       "intent": "Own delimited-text preparation. Workbook styles, formulas and sheets stay with M03.",
-      "description": "Prepare CSV data for AI by reviewing delimiters, quoting, encoding, headers and missing fields before conversion.",
+      "description": "Prepare CSV data for AI: confirm the delimiter, quote separators, save as UTF-8, name headers, state units and fix ragged rows before converting to Markdown.",
       "parent_id": "E08",
       "nearest_ids": [
         "M03"
@@ -373,13 +388,16 @@
         "SRC-CSV",
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/prepare-csv-data-for-ai.md",
+      "source_sha256": "9b580236bef56b6062f8ed6f1d82c602e258da2b173cfb1cdc54ef09a0998c4f",
+      "notes": "Published in frontend/content/blog/prepare-csv-data-for-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M07",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "How to Convert Multiple Files With LLMiser",
       "canonical": "https://llmiser.devbehindyou.com/blog/convert-multiple-files-llmiser",
@@ -387,7 +405,7 @@
       "primary_keyword": "LLMiser batch conversion",
       "reserved_aliases": [],
       "intent": "Batch intake and per-file outcomes; deeper editing/export belongs to M09.",
-      "description": "Learn how to convert multiple files with LLMiser, review each result, handle partial failures and download your Markdown outputs.",
+      "description": "LLMiser batch conversion step by step: check limits, add up to 20 files, convert and inspect results, and recover rejected, failed or download-error rows.",
       "parent_id": "E08",
       "nearest_ids": [
         "M09"
@@ -401,13 +419,16 @@
       "source_refs": [
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/convert-multiple-files-llmiser.md",
+      "source_sha256": "05798159c82c37604fedb0bdb41d6138ca05bedb0a29adb64872331b9e2fac96",
+      "notes": "Published in frontend/content/blog/convert-multiple-files-llmiser.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M08",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "LLMiser Profiles: Standard, Clean, Compact, RAG-ready",
       "canonical": "https://llmiser.devbehindyou.com/blog/llmiser-processing-profiles",
@@ -415,7 +436,7 @@
       "primary_keyword": "LLMiser processing profiles",
       "reserved_aliases": [],
       "intent": "Only shipped transformations; a profile is not a retriever, tokenizer or semantic repair tool.",
-      "description": "Compare Standard, Clean, Compact and RAG-ready in LLMiser. Choose a profile from actual output differences and review what changes.",
+      "description": "LLMiser processing profiles compared: what Standard, Clean, Compact and RAG-ready change, where Clean collapses code spacing, Compact breaks tables and how to choose.",
       "parent_id": "E08",
       "nearest_ids": [
         "E03",
@@ -432,13 +453,16 @@
         "SRC-LOCAL",
         "SRC-MARKDOWN"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/llmiser-processing-profiles.md",
+      "source_sha256": "ce243186f53ba895d143ffd673dfc1d209519b13c7743097ce7fc347856a4e1e",
+      "notes": "Published in frontend/content/blog/llmiser-processing-profiles.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M09",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "How to Edit and Export Markdown With LLMiser",
       "canonical": "https://llmiser.devbehindyou.com/blog/edit-export-markdown-llmiser",
@@ -446,7 +470,7 @@
       "primary_keyword": "edit Markdown in LLMiser",
       "reserved_aliases": [],
       "intent": "Post-conversion workflow; batch queue management belongs to M07.",
-      "description": "Use LLMiser to inspect, edit, copy and download Markdown. Check your exported file and distinguish edited text from original results.",
+      "description": "Edit Markdown in LLMiser after conversion, then copy or download it: what exports include, why recent sessions keep the original, and how to verify the file.",
       "parent_id": "E08",
       "nearest_ids": [
         "M07"
@@ -461,13 +485,16 @@
         "SRC-LOCAL",
         "SRC-MARKDOWN"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/edit-export-markdown-llmiser.md",
+      "source_sha256": "890435b0cd9955ca87f41432d689c587b2355af606c83029e8dd74f445847a93",
+      "notes": "Published in frontend/content/blog/edit-export-markdown-llmiser.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M10",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "How to Read LLMiser's ZIP Index and Manifest",
       "canonical": "https://llmiser.devbehindyou.com/blog/llmiser-zip-index-manifest",
@@ -475,7 +502,7 @@
       "primary_keyword": "LLMiser ZIP manifest",
       "reserved_aliases": [],
       "intent": "Artifact interpretation after conversion; pre-upload exclusions belong to M01.",
-      "description": "Read the project index and manifest from a LLMiser ZIP conversion. Check paths, outcomes and missing content before using the results.",
+      "description": "Read the LLMiser ZIP manifest and project index: how outputs map to files, when Skipped and failed appears, safe inventory sharing and reconciling missing paths.",
       "parent_id": "E08",
       "nearest_ids": [
         "M01",
@@ -490,13 +517,16 @@
       "source_refs": [
         "SRC-LOCAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/llmiser-zip-index-manifest.md",
+      "source_sha256": "bba43a43ea9feb50147e8b1f5216bca4cdc2a4ebee3663d71598670aa93a6375",
+      "notes": "Published in frontend/content/blog/llmiser-zip-index-manifest.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M11",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "Prompt Injection: Can a Document Hijack Your AI?",
       "canonical": "https://llmiser.devbehindyou.com/blog/document-prompt-injection",
@@ -504,7 +534,7 @@
       "primary_keyword": "document prompt injection",
       "reserved_aliases": [],
       "intent": "Education only: LLMiser is not a prompt-injection detector or security boundary.",
-      "description": "Learn how instructions inside a document can redirect an AI task, why format conversion does not establish trust, and what to review.",
+      "description": "Document prompt injection explained: how text hidden in a file can try to redirect an AI, why conversion doesn't make it safe, and which checks and limits help.",
       "parent_id": "E08",
       "nearest_ids": [
         "M12"
@@ -519,13 +549,16 @@
         "SRC-OWASP",
         "SRC-INJECTION"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/document-prompt-injection.md",
+      "source_sha256": "01d8b1cfbfb0412d779b2a2b7bd8487a877686a22255f23974758389eee16ae4",
+      "notes": "Published in frontend/content/blog/document-prompt-injection.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M12",
-      "kind": "planned",
+      "kind": "existing",
       "campaign_role": "main",
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "title_selection": "USER_SELECTED",
       "title": "Why Two Versions of a Document Can Confuse AI",
       "canonical": "https://llmiser.devbehindyou.com/blog/conflicting-document-versions-ai",
@@ -533,7 +566,7 @@
       "primary_keyword": "conflicting document versions AI",
       "reserved_aliases": [],
       "intent": "Document provenance/conflicts, not another generic RAG, hallucination or deduplication guide.",
-      "description": "Understand how conflicting document versions affect AI context. Keep provenance, effective dates and source scope clear before asking a question.",
+      "description": "Avoid conflicting document versions AI errors: preserve dates and provenance, separate superseded from scoped sources and test answers.",
       "parent_id": "E08",
       "nearest_ids": [
         "E05",
@@ -548,7 +581,10 @@
       "source_refs": [
         "SRC-RETRIEVAL"
       ],
-      "publication_gate": "Evidence, semantic review and content checks pending"
+      "publication_gate": "Published 2026-12-04; checks and Next.js build verified",
+      "source": "frontend/content/blog/conflicting-document-versions-ai.md",
+      "source_sha256": "ec5501d0ac387d39b3a718f4222fcfd3402b0390183987ce2beb8e4c92244f47",
+      "notes": "Published in frontend/content/blog/conflicting-document-versions-ai.md on 2026-12-04 from verified main-article campaign draft."
     },
     {
       "id": "M01-S1",

@@ -374,7 +374,7 @@ def combined_body(entries: list[Entry], ocr_texts: dict[str, str | None]) -> str
     for e in entries:
         if e.node_type == "IMAGE" and e.node_id in ocr_texts:
             text = ocr_texts[e.node_id]
-            body = text.strip() if text and text.strip() else "_No text was recognised in this image._"
+            body = text.strip() if text and text.strip() else "_No text was recognized in this image._"
             blocks.append(f"## `{e.path}`\n\n{body}")
         elif e.status == "DONE" and e.content is not None:
             body = _demote(e.content) if e.node_type == "DOCUMENT" else e.content
@@ -461,7 +461,7 @@ def project_index(name: str, entries: list[Entry], ocr_texts: dict[str, str | No
     def engine(e: Entry) -> str:
         if e.node_type == "IMAGE" and e.node_id in ocr_texts:
             return "OCR"
-        return {"direct": "Direct", "MarkItDown": "MarkItDown", "archive": "Archive"}.get(e.engine or "", "")
+        return {"direct": "Direct", "MarkItDown": "Converter", "archive": "Archive"}.get(e.engine or "", "")
 
     rows = [(e, status(e)) for e in entries]
     count = lambda s: sum(1 for _, st in rows if st == s)  # noqa: E731
@@ -473,7 +473,7 @@ def project_index(name: str, entries: list[Entry], ocr_texts: dict[str, str | No
         "",
         f"- Files found: {len(entries)}",
         f"- Converted: {count('Converted')}",
-        f"- Text recognised in images: {ocr_count}",
+        f"- Text recognized in images: {ocr_count}",
         f"- Skipped: {count('Skipped')}",
         f"- Failed: {count('Failed')}",
         "",
@@ -495,7 +495,7 @@ def project_index(name: str, entries: list[Entry], ocr_texts: dict[str, str | No
     if skipped:
         lines += ["", "## Skipped and failed", "", "| Path | Reason |", "|---|---|"]
         for e, st in skipped:
-            reason = e.skip_reason or ("no text could be recognised" if st == "Failed" else "")
+            reason = e.skip_reason or ("no text could be recognized" if st == "Failed" else "")
             lines.append(f"| `{_cell(e.path)}` | {_cell(reason)} |")
     return "\n".join(lines) + "\n"
 

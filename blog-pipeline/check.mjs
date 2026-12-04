@@ -99,7 +99,12 @@ export function checkArticle(filePath, source) {
   if (/mdify-app\.vercel\.app|mdify\.devbehindyou\.com|markdify\./i.test(source)) errors.push('Links point to an old MDify host. Use relative links or https://llmiser.devbehindyou.com.');
   // Owner's rule (2026-09-28): articles describe what the app does, never the
   // engines or hosting behind it. Only the Terms and Privacy Policy credit them.
-  const engines = ['MarkItDown', 'Tesseract', 'Supabase', 'Render.com', 'onrender'].filter((n) => new RegExp(n.replace('.', '\\.'), 'i').test(source));
+  // Allow external reference documentation URLs in link targets while blocking
+  // engine names everywhere in prose, frontmatter, alt text, code and anchor text.
+  const sourceWithoutExternalUrls = source.replace(/\]\(https?:\/\/[^)\s]+(?:\s+"[^"]*")?\)/g, ']()');
+  const engineNames = ['MarkItDown', 'Tesseract'].filter((n) => new RegExp(n, 'i').test(sourceWithoutExternalUrls));
+  const hostNames = ['Supabase', 'Render.com', 'onrender'].filter((n) => new RegExp(n.replace('.', '\\.'), 'i').test(source));
+  const engines = [...engineNames, ...hostNames];
   if (engines.length) errors.push(`Don't name the engines or hosting behind LLMiser: ${engines.join(', ')}.`);
   // Capability boundaries (docs/ai-handover/HANDOVER.md): never attribute these to LLMiser.
   if (/LLMiser[^.\n]{0,80}\b(routes? (your )?(requests|models)|caches? (your )?prompts|cuts your bill|browser extension|Chrome extension)/i.test(text)) {

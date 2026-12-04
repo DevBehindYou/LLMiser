@@ -1,0 +1,11 @@
+LLMiser article check: frontend\content\blog\powerpoint-to-markdown-checks.md
+Date: 2026-12-04T10:19:48.392Z
+Words: 1734, read time 8 min
+
+Errors (0):
+  none
+
+Warnings (1):
+  ! 1 sentence(s) over 35 words, e.g. "Put units in chart and series titles, and carry Slide 3's caveat when writing a ..."
+
+RESULT: PASS
