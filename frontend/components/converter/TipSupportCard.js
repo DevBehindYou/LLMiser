@@ -26,15 +26,13 @@ function placeCard(card) {
   return true;
 }
 
-export default function TipSupportCard({ markShown, cancel, dismiss }) {
+export default function TipSupportCard({ canShow, cancel, dismiss }) {
   const { uiText } = useI18n();
   const ref = useRef(null);
-  const claimed = useRef(false);
   const [visible, setVisible] = useState(false);
   useLayoutEffect(() => {
     const card = ref.current;
-    if (!placeCard(card) || (!claimed.current && !markShown())) { cancel(); return; }
-    claimed.current = true;
+    if (!canShow() || !placeCard(card)) { cancel(); return; }
     setVisible(true);
     const reposition = () => { if (!placeCard(card)) cancel(); };
     const observer = new ResizeObserver(reposition);
@@ -46,7 +44,7 @@ export default function TipSupportCard({ markShown, cancel, dismiss }) {
       window.removeEventListener('resize', reposition);
       window.removeEventListener('scroll', reposition, true);
     };
-  }, [markShown, cancel]);
+  }, [canShow, cancel]);
 
   useEffect(() => {
     const escape = event => { if (event.key === 'Escape' && !event.defaultPrevented) dismiss('dismiss'); };

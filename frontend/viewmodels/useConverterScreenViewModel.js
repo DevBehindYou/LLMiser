@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { generateSampleSession } from '../lib/models/sessionRepository';
 import { useThemeViewModel } from './useThemeViewModel';
 import { useServerStatusViewModel } from './useServerStatusViewModel';
@@ -24,9 +24,8 @@ export function useConverterScreenViewModel({ openFilePicker }) {
   const { theme, toggleTheme } = useThemeViewModel();
   const { serverStatus, wakeCountdown, recheck } = useServerStatusViewModel();
   const { toast, showToast } = useToastViewModel();
-  const tipBlocked = useRef(false);
-  const tip = useTipPrompt(tipBlocked);
-  const { recordSuccess, cancel: cancelTip } = tip;
+  const tip = useTipPrompt();
+  const { onConverted: offerSupport, cancel: cancelTip } = tip;
   const recent = useRecentSessionsViewModel();
   const { saveSession, setActiveSessionId, deleteSession: removeSession, clearSessions: wipeSessions } =
     recent;
@@ -51,7 +50,7 @@ export function useConverterScreenViewModel({ openFilePicker }) {
   const converter = useConverterViewModel({
     onConverted(result, meta) {
       handleConverted(result, meta);
-      if (meta.item.file && !meta.item.recovery?.job_id) recordSuccess(result.id);
+      if (meta.item.file && !meta.item.recovery?.job_id) offerSupport(result.id);
     },
     onResultRetained: handleConverted,
     onNetworkFailure: recheck,
@@ -61,7 +60,6 @@ export function useConverterScreenViewModel({ openFilePicker }) {
     activeResult: converter.activeResult,
     results: converter.results,
     onNotice: showToast,
-    onDownloaded: tip.onDownloaded,
   });
   const { loadSession } = converter;
 
@@ -78,13 +76,17 @@ export function useConverterScreenViewModel({ openFilePicker }) {
 
   const { convertAll: runConvertAll, retry: runRetry } = converter;
   const convertAll = useCallback(() => {
-    if (requireConsent()) runConvertAll();
-  }, [requireConsent, runConvertAll]);
+    if (!requireConsent()) return;
+    cancelTip();
+    return runConvertAll();
+  }, [requireConsent, cancelTip, runConvertAll]);
   const retry = useCallback(
     (id) => {
-      if (requireConsent()) runRetry(id);
+      if (!requireConsent()) return;
+      cancelTip();
+      runRetry(id);
     },
-    [requireConsent, runRetry]
+    [requireConsent, cancelTip, runRetry]
   );
 
   // ── Screen UI state
@@ -96,10 +98,8 @@ export function useConverterScreenViewModel({ openFilePicker }) {
   const [blogOpen, setBlogOpen] = useState(false);
   const [apiOpen, setApiOpen] = useState(false);
   const [legalModal, setLegalModal] = useState(null); // 'privacy' | 'terms' | null
-  const blocked = !consentAccepted || converter.isBusy || Boolean(converter.quotaError) ||
-    converter.items.some(item => item.status === 'error') || sidebarOpen || menuOpen || blogOpen || apiOpen || Boolean(legalModal);
-  tipBlocked.current = blocked;
-  useEffect(() => { if (blocked) cancelTip(); }, [blocked, cancelTip]);
+  const tipBlocked = !consentAccepted || converter.isBusy || sidebarOpen || menuOpen || blogOpen || apiOpen || Boolean(legalModal);
+  const showTip = !tipBlocked && converter.results.some(result => result.id === tip.resultId);
 
   const sidebarOpenRef = useRef(sidebarOpen);
   sidebarOpenRef.current = sidebarOpen;
@@ -120,13 +120,14 @@ export function useConverterScreenViewModel({ openFilePicker }) {
   // ── Recent sessions
   const selectSession = useCallback(
     (session) => {
+      cancelTip();
       setActiveSessionId(session.id);
       loadSession(session);
       showToast(typeof session.content === 'string'
         ? `Loaded "${session.original_name}" from recent sessions`
         : 'Conversion finished. Use Retry download to retrieve the saved result.');
     },
-    [setActiveSessionId, loadSession, showToast]
+    [cancelTip, setActiveSessionId, loadSession, showToast]
   );
 
   const deleteSession = useCallback(
@@ -156,9 +157,7 @@ export function useConverterScreenViewModel({ openFilePicker }) {
     },
     enter: () => {
       if (converter.hasConvertible) {
-        if (!requireConsent()) return;
-        showToast('Starting conversion (⌘↵)');
-        runConvertAll();
+        if (convertAll()) showToast('Starting conversion (⌘↵)');
       } else if (converter.items.length === 0) {
         openFilePicker();
         showToast('Queue is empty. Select files first (⌘O)');
@@ -187,7 +186,7 @@ export function useConverterScreenViewModel({ openFilePicker }) {
     wakeCountdown,
     recheck,
     toast,
-    tip: { ...tip, blocked },
+    tip: { ...tip, visible: showTip },
     converter: { ...converter, convertAll, retry },
     exporter,
     recent: {
