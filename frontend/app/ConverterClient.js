@@ -169,7 +169,7 @@ export default function ConverterClient({ children }) {
       {ui.legalModal && <LegalModal isOpen onClose={ui.closeLegal} initialTab={ui.legalModal} />}
 
       <Toast message={vm.toast} />
-      {vm.tip.pending && !vm.tip.blocked && <TipSupportCard markShown={vm.tip.markShown} cancel={vm.tip.cancel} dismiss={vm.tip.dismiss} />}
+      {vm.tip.visible && <TipSupportCard canShow={vm.tip.canShow} cancel={vm.tip.cancel} dismiss={vm.tip.dismiss} />}
     </div>
   );
 }
